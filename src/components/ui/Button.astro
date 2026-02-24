@@ -1,0 +1,28 @@
+---
+interface Props {
+    href?: string;
+    class?: string;
+    variant?: "primary";
+    [x: string]: any;
+}
+
+const { class: className, href, variant = "primary", ...rest } = Astro.props;
+
+const themeClasses = {
+    primary:
+        "bg-linear-to-b from-[#3179FE] active:from-[#2568e5] to-[#055EFE] active:to-[#0453e4] ring-1 ring-[#0366FF] active:text-neutral-100 font-normal text-white",
+};
+
+const Element = href ? "a" : "button";
+---
+
+<Element
+    href={href}
+    class:list={[
+        "flex items-center rounded-md scale-100 active:scale-[0.97] duration-75 transition-all ease-in-out p-2 border! border-white/16! text-base!  gap-1 shadow cursor-pointer active:shadow-lg",
+        className,
+        themeClasses[variant],
+    ]}
+>
+    <slot />
+</Element>

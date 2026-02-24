@@ -1,0 +1,27 @@
+---
+import LogoSVG from "../assets/logo.svg";
+import FigmaWhiteSVG from "../assets/FigmaWhite.svg";
+import Button from "./ui/Button.astro";
+---
+
+<header class="flex w-full justify-center pt-11">
+    <nav
+        class="bg-[#FAFAFA] px-5 w-fit rounded-2xl py-1.5 flex items-center justify-between gap-x-38 border border-[#636363]/36"
+    >
+        <a href="/" aria-label="Home">
+            <LogoSVG class="w-10 h-10 rounded-[7px] inline" />
+        </a>
+        <div class="flex *:p-2">
+            <a href="/#pricing">Pricing</a>
+            <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a>
+            <a
+                href="https://discord.gg/HGWPB8Dubv"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Community
+            </a>
+        </div>
+        <Button> <FigmaWhiteSVG />Try in Figma</Button>
+    </nav>
+</header>

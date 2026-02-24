@@ -1,0 +1,73 @@
+---
+import LogoSVG from "../assets/logo.svg";
+import LikedInSVG from "../assets/linkedin.svg";
+import TwitterSVG from "../assets/twitter.svg";
+import DiscordSVG from "../assets/discord.svg";
+import InstagramSVG from "../assets/instagram.svg";
+
+const currentYear = new Date().getFullYear();
+
+const footerLink = [
+    {
+        name: "Blogs",
+        url: "/blogs",
+    },
+    {
+        name: "Terms and conditions",
+        url: "/terms-and-conditions",
+    },
+    {
+        name: "Privacy policy",
+        url: "/privacy-policy",
+    },
+    {
+        name: "Refund",
+        url: "/refund",
+    },
+];
+---
+
+<footer
+    class="w-6xl flex flex-col items-center justify-center mx-auto my-10 mt-56"
+>
+    <div class="flex w-full justify-between items-center">
+        <div class="flex items-center gap-x-3">
+            <LogoSVG class={"w-10 h-10 rounded-[7px]"} />
+            <div class="text-sm">
+                Magically create any website in editable figma
+            </div>
+        </div>
+        <div class="flex items-center gap-x-4">
+            <a href="http://" target="_blank" rel="noopener noreferrer">
+                <LikedInSVG />
+            </a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">
+                <TwitterSVG />
+            </a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">
+                <DiscordSVG />
+            </a>
+            <a href="http://" target="_blank" rel="noopener noreferrer">
+                <InstagramSVG />
+            </a>
+        </div>
+    </div>
+    <div class="w-full h-px bg-[#E0E0E0] my-4"></div>
+    <div class="flex items-center justify-between w-full">
+        <div class="text-sm text-[#4F535E]">
+            Copyright © {currentYear} Web To Canvas. All rights reserved.
+        </div>
+        <div class="flex gap-x-3">
+            {
+                footerLink.map((link) => (
+                    <a
+                        href={link.url}
+                        class="text-sm text-[#4F535E] hover:text-[#206FFE] transition-colors duration-300"
+                    >
+                        {link.name}
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</footer>

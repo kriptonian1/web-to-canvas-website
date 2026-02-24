@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import BgDotImg from "../assets/bg-dot.png";
+import FigmaSVG from "../assets/figma.svg";
+import ChromeSVG from "../assets/chrome.svg";
+import { YouTube } from "@astro-community/astro-embed-youtube";
+---
+
+<section class="flex flex-col w-full justify-center items-center gap-y-20">
+    <Image
+        src={BgDotImg}
+        alt={"background dot"}
+        class="absolute top-0 -z-10 w-full pointer-events-none max-w-380.25 left-1/2 -translate-x-1/2"
+        draggable={false}
+        loading={"eager"}
+        fetchpriority={"high"}
+        layout="constrained"
+    />
+    <h1
+        class="text-[80px] mt-41.25 font-medium leading-22.25 text-white text-center"
+        style="text-shadow:  0px 16px 22.2px oklch(0.1714 0.0855 264.41 / 40%);"
+    >
+        Transform Websites <br /> into Figma Designs
+    </h1>
+    <div
+        class="flex gap-x-6.25 *:flex *:items-center *:gap-x-2.5 *:font-semibold *:text-base *:px-10.5 *:py-3.5 *:rounded-full *:border *:border-[#FAFEFF]/6 items-center *:scale-100 *:active:scale-[0.97]"
+    >
+        <a
+            href="http://"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-[#FAFEFF]/8 text-[#FAFEFF]"
+        >
+            <ChromeSVG />
+            Get Extension
+        </a>
+        <a
+            href="http://"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-white text-[#206FFE]"
+        >
+            <FigmaSVG />
+            Try Figma
+        </a>
+    </div>
+    <div
+        class="w-312 h-full rounded-4xl aspect-video border-[9px] border-[#646464]/64 overflow-hidden [&_lite-youtube]:w-full! [&_lite-youtube]:max-w-full! [&_lite-youtube]:h-full!"
+    >
+        <YouTube
+            id="wIX1wtUUKAo"
+            class="w-full! h-full"
+            posterQuality="max"
+            params="rel=0"
+            playlabel="Play Web to Canvas Demo Video"
+        />
+    </div>
+</section>
+
+<style is:global>
+    /* overwriding the youtube svg in lite youtube from astro-embed-youtube */
+    lite-youtube > .lyt-playbtn {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath d='M66.52 7.74c-.78-2.93-2.49-5.41-5.42-6.19C55.79.13 34 0 34 0S12.21.13 6.9 1.55c-2.93.78-4.63 3.26-5.42 6.19C.06 13.05 0 24 0 24s.06 10.95 1.48 16.26c.78 2.93 2.49 5.41 5.42 6.19C12.21 47.87 34 48 34 48s21.79-.13 27.1-1.55c2.93-.78 4.64-3.26 5.42-6.19C67.94 34.95 68 24 68 24s-.06-10.95-1.48-16.26z' fill='%232A74FE'/%3E%3Cpath d='M45 24 27 14v20' fill='%23fff'/%3E%3C/svg%3E") !important;
+    }
+</style>

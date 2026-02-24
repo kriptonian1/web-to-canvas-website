@@ -1,0 +1,107 @@
+---
+interface AccordionItem {
+    question: string;
+    answer: string;
+}
+
+const items: AccordionItem[] = [
+    {
+        question: "What is Web to Canvas?",
+        answer: "Web to Canvas is a Figma plugin that converts any live website into editable Figma designs instantly.",
+    },
+    {
+        question: "How many imports do I get?",
+        answer: "On the Pro plan you get unlimited imports. Free plan includes 3 imports to get you started.",
+    },
+    {
+        question: "Does it work with any website?",
+        answer: "Yes, it works with any publicly accessible website. Private or login-protected pages are not supported.",
+    },
+];
+---
+
+<section>
+    <div class="flex flex-col gap-2 w-full max-w-2xl mx-auto mb-4">
+        <h2 class="text-[45px]">
+            Frequently <br />
+            Asked Questions
+        </h2>
+        <p class="text-[#666666] max-w-113.5 text-[18px]">
+            Explore our Frequently Asked Questions for short answers that
+            provide clarity about our services.
+        </p>
+    </div>
+    <div class="flex flex-col gap-2 w-full max-w-2xl mx-auto">
+        {
+            items.map((item) => (
+                <div
+                    class="accordion-item border border-gray-200 rounded-2xl overflow-hidden"
+                    data-open="false"
+                >
+                    <button
+                        type="button"
+                        class="accordion-trigger w-full flex items-center justify-between px-5 py-4 text-left font-medium text-gray-800 hover:bg-gray-50 transition-colors cursor-pointer"
+                    >
+                        <span>{item.question}</span>
+                        <svg
+                            class="accordion-icon w-5 h-5 text-gray-400 transition-transform duration-300"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                        >
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </button>
+                    <div class="accordion-content grid grid-rows-[0fr] transition-all duration-300">
+                        <div class="overflow-hidden">
+                            <p class="px-5 pb-4 text-sm text-gray-500">
+                                {item.answer}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            ))
+        }
+    </div>
+</section>
+
+<script>
+    document
+        .querySelectorAll<HTMLElement>(".accordion-item")
+        .forEach((item) => {
+            const trigger =
+                item.querySelector<HTMLButtonElement>(".accordion-trigger");
+            const icon = item.querySelector<SVGElement>(".accordion-icon");
+            const content =
+                item.querySelector<HTMLElement>(".accordion-content");
+
+            if (!trigger || !icon || !content) return;
+
+            trigger.addEventListener("click", () => {
+                const isOpen = item.dataset.open === "true";
+
+                // close all others
+                document
+                    .querySelectorAll<HTMLElement>(".accordion-item")
+                    .forEach((el) => {
+                        el.dataset.open = "false";
+                        const elContent =
+                            el.querySelector<HTMLElement>(".accordion-content");
+                        const elIcon =
+                            el.querySelector<SVGElement>(".accordion-icon");
+                        if (elContent) elContent.style.gridTemplateRows = "0fr";
+                        if (elIcon) elIcon.style.transform = "rotate(0deg)";
+                    });
+
+                // toggle clicked one
+                if (!isOpen) {
+                    item.dataset.open = "true";
+                    content.style.gridTemplateRows = "1fr";
+                    icon.style.transform = "rotate(180deg)";
+                }
+            });
+        });
+</script>

@@ -1,0 +1,32 @@
+---
+import HorizontalDivider from "../assets/HorizontalDivider.svg";
+import PricingCard from "./pricingCard";
+---
+
+<section
+    id="pricing"
+    class="mt-20 flex flex-col items-center justify-center mb-20"
+>
+    <HorizontalDivider class={"w-full"} />
+    <div class="flex justify-center items-center py-18.75 gap-x-86.75">
+        <div>
+            <h2 class="text-[35px] font-medium">Invest in Your Workflow</h2>
+            <p class="w-79 text-[#4F535E]">
+                Reclaim hours of design time with top-tier conversion
+                capabilities that fit your budget.
+            </p>
+        </div>
+        <PricingCard client:visible />
+    </div>
+    <HorizontalDivider class={"w-full"} />
+</section>
+
+<script>
+    const toggle = document.getElementById("plan-toggle");
+
+    toggle?.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            toggle.dataset.plan = btn.dataset.value;
+        });
+    });
+</script>

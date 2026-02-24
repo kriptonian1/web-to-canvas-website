@@ -1,0 +1,63 @@
+---
+import BadgeContainer from "./ui/BadgeContainer.astro";
+import CameraSVG from "../assets/camera.svg";
+import CaptureWebsiteSVG from "../assets/captureWeb.svg";
+import ColorSwatchSVG from "../assets/color-swatch.svg";
+import FigmaSVG from "../assets/figmasvg.svg";
+---
+
+<section class="flex flex-col items-center justify-center mt-20 gap-y-10">
+    <div class="flex flex-col items-center gap-y-5.5">
+        <h2 class="text-[#202020] text-[40px] font-semibold text-center">
+            Beautiful Live website to figma in <span class="text-[#2679F3]">
+                2 steps</span
+            >
+        </h2>
+        <div class="text-base text-[#202020]">
+            Save hours of manual work with automatic website to Figma
+            conversion.
+        </div>
+    </div>
+    <div class="flex gap-x-12.5">
+        <BadgeContainer>
+            <span
+                class="flex bg-[#DCF3FF] px-4 py-2 rounded-md items-center text-xs text-[#4D83A1] gap-x-2.5 w-fit"
+            >
+                Capture <CameraSVG />
+            </span>
+            <div class="flex flex-col gap-y-2.75">
+                <h3
+                    class="text-[#202020] text-[64px] font-semibold mt-2 leading-16.5 w-100.75"
+                >
+                    Capture the
+                    <span class="text-[#2679F3]">Website</span>
+                </h3>
+                <p class="text-[#6E6E6E] w-127.5">
+                    Use the Web to Canvas chrome extension to capture full
+                    landing pages and web applications
+                </p>
+            </div>
+            <CaptureWebsiteSVG class={"translate-y-12.5"} />
+        </BadgeContainer>
+        <BadgeContainer>
+            <span
+                class="flex bg-[#DCF3FF] px-4 py-2 rounded-md items-center text-xs text-[#4D83A1] gap-x-2.5 w-fit"
+            >
+                Create <ColorSwatchSVG />
+            </span>
+            <div class="flex flex-col gap-y-2.75">
+                <h3
+                    class="text-[#202020] text-[64px] font-semibold mt-2 leading-16.5 w-100.75"
+                >
+                    Recreate in
+                    <span class="text-[#2679F3]">Figma</span>
+                </h3>
+                <p class="text-[#6E6E6E] w-127.5">
+                    Use the Web to Canvas chrome extension to capture full
+                    landing pages and web applications
+                </p>
+            </div>
+            <FigmaSVG />
+        </BadgeContainer>
+    </div>
+</section>
