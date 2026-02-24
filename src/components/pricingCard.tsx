@@ -3,7 +3,14 @@ import TickURL from "../assets/tick.svg?url";
 
 export default function PricingCard(): React.JSX.Element {
     const [plan, setPlan] = useState<"yearly" | "monthly">("yearly");
-    const features = ["Unlimited Imports", "Priority Support", "Bulk imports"];
+    const features = [
+        "Unlimited Imports",
+        "Priority Support",
+        "Bulk imports (Coming Soon)",
+        "Auto-layout (Coming Soon)",
+        "Multiple Viewports (Coming Soon)",
+        "Light and Dark mode Import (Coming Soon)",
+    ];
 
     const paymentUrl =
         plan === "yearly"

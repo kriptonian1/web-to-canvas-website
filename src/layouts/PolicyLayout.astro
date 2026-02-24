@@ -1,0 +1,23 @@
+---
+const { frontmatter } = Astro.props;
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/footer.astro";
+import "../styles/global.css";
+---
+
+<html>
+    <head>
+        <title>Web to Canvas | {frontmatter.title}</title>
+        <meta name="description" content={frontmatter.description} />
+        <meta charset="UTF-8" />
+    </head>
+    <body>
+        <Navbar />
+        <main class="flex items-center justify-center my-32">
+            <div class="prose max-w-[60%]">
+                <slot />
+            </div>
+        </main>
+        <Footer />
+    </body>
+</html>
