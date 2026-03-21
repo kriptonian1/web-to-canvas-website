@@ -28,23 +28,25 @@ const footerLink = [
 ---
 
 <footer
-    class="w-6xl flex flex-col items-center justify-center mx-auto my-10 mt-56"
+    class="w-full max-w-6xl flex flex-col items-center justify-center mx-auto my-10 mt-56 px-4"
 >
-    <div class="flex w-full justify-between items-center">
+    <div
+        class="flex flex-col sm:flex-row w-full justify-between items-center gap-4"
+    >
         <div class="flex items-center gap-x-3">
             <LogoSVG class={"w-10 h-10 rounded-[7px]"} />
             <div class="text-sm">
                 Magically create any website in editable figma
             </div>
         </div>
-        <div class="flex items-center gap-x-4">
+        <div class="flex items-center gap-x-3 mt-3 sm:mt-0 justify-center">
             <a
                 href="http://"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
             >
-                <LikedInSVG />
+                <LikedInSVG class="w-5 h-5" aria-hidden="true" />
             </a>
             <a
                 href="https://x.com/webtocanvas"
@@ -52,7 +54,7 @@ const footerLink = [
                 rel="noopener noreferrer"
                 aria-label="Twitter"
             >
-                <TwitterSVG />
+                <TwitterSVG class="w-5 h-5" aria-hidden="true" />
             </a>
             <a
                 href="https://discord.gg/HGWPB8Dubv"
@@ -60,7 +62,7 @@ const footerLink = [
                 rel="noopener noreferrer"
                 aria-label="Discord"
             >
-                <DiscordSVG />
+                <DiscordSVG class="w-5 h-5" aria-hidden="true" />
             </a>
             <a
                 href="https://www.instagram.com/webtocanvas/"
@@ -68,16 +70,18 @@ const footerLink = [
                 rel="noopener noreferrer"
                 aria-label="Instagram"
             >
-                <InstagramSVG />
+                <InstagramSVG class="w-5 h-5" aria-hidden="true" />
             </a>
         </div>
     </div>
     <div class="w-full h-px bg-[#E0E0E0] my-4"></div>
-    <div class="flex items-center justify-between w-full">
-        <div class="text-sm text-[#4F535E]">
+    <div
+        class="flex flex-col sm:flex-row items-center justify-between w-full gap-3"
+    >
+        <div class="text-sm text-[#4F535E] text-center sm:text-left">
             Copyright © {currentYear} Web To Canvas. All rights reserved.
         </div>
-        <div class="flex gap-x-3">
+        <div class="flex flex-wrap gap-3 justify-center sm:justify-end">
             {
                 footerLink.map((link) => (
                     <a

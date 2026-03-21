@@ -2,26 +2,103 @@
 import LogoSVG from "../assets/logo.svg";
 import FigmaWhiteSVG from "../assets/FigmaWhite.svg";
 import Button from "./ui/Button.astro";
+import HamburgerSVG from "../assets/hamburger.svg";
 ---
 
-<header class="flex w-full justify-center pt-11">
+<header class="flex w-full justify-center pt-11 px-4">
     <nav
-        class="bg-[#FAFAFA] px-5 w-fit rounded-2xl py-1.5 flex items-center justify-between gap-x-38 border border-[#636363]/36"
+        class="bg-[#FAFAFA] px-4 w-full max-w-150 rounded-2xl py-2 flex items-center justify-between border border-[#636363]/36 relative"
     >
-        <a href="/" aria-label="Home">
-            <LogoSVG class="w-10 h-10 rounded-[7px] inline" />
+        <a href="/" aria-label="Home" class="inline-flex items-center">
+            <LogoSVG class="w-10 h-10 rounded-[7px]" />
         </a>
-        <div class="flex *:p-2">
-            <a href="/#pricing">Pricing</a>
-            <a href="/blog" target="_blank" rel="noopener noreferrer">Blog</a>
+
+        <div class="hidden sm:flex items-center gap-4 text-sm">
+            <a href="/#pricing" class="hover:underline">Pricing</a>
+            <a
+                href="/blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hover:underline">Blog</a
+            >
             <a
                 href="https://discord.gg/HGWPB8Dubv"
                 target="_blank"
                 rel="noopener noreferrer"
+                class="hover:underline">Community</a
             >
-                Community
-            </a>
         </div>
-        <Button> <FigmaWhiteSVG />Try in Figma</Button>
+
+        <div class="hidden sm:block">
+            <Button>
+                <FigmaWhiteSVG class="inline mr-2" />
+                Try in Figma
+            </Button>
+        </div>
+
+        <!-- hamburger (mobile) -->
+        <button
+            id="nav-toggle"
+            class="sm:hidden p-2 rounded-md"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Toggle menu"
+            type="button"
+        >
+            <HamburgerSVG class="w-6 h-6" />
+        </button>
+
+        <!-- mobile menu -->
+        <div
+            id="mobile-menu"
+            class="hidden sm:hidden absolute top-full right-4 mt-2 w-56 bg-[#FAFAFA] rounded-lg shadow-lg p-3 z-50"
+        >
+            <a
+                href="/#pricing"
+                class="block py-2 px-2 rounded hover:bg-[#F0F0F0]">Pricing</a
+            >
+            <a
+                href="/blog"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block py-2 px-2 rounded hover:bg-[#F0F0F0]">Blog</a
+            >
+            <a
+                href="https://discord.gg/HGWPB8Dubv"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block py-2 px-2 rounded hover:bg-[#F0F0F0]">Community</a
+            >
+            <div class="mt-3">
+                <Button class="w-full"
+                    ><FigmaWhiteSVG class="inline mr-2" />Try in Figma</Button
+                >
+            </div>
+        </div>
     </nav>
 </header>
+
+<script>
+    (function () {
+        const btn = document.getElementById("nav-toggle");
+        const menu = document.getElementById("mobile-menu");
+        if (!btn || !menu) return;
+
+        btn.addEventListener("click", (e) => {
+            const expanded = btn.getAttribute("aria-expanded") === "true";
+            btn.setAttribute("aria-expanded", String(!expanded));
+            menu.classList.toggle("hidden");
+        });
+
+        // close when clicking outside
+        document.addEventListener("click", (e) => {
+            if (
+                !menu.contains(e.target as Node) &&
+                !btn.contains(e.target as Node)
+            ) {
+                btn.setAttribute("aria-expanded", "false");
+                menu.classList.add("hidden");
+            }
+        });
+    })();
+</script>
